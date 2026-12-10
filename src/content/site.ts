@@ -4,8 +4,13 @@ export const site = {
   title: "Julio Blay — Product Designer",
   description:
     "Product designer for fintech and B2B SaaS: payments, credit and logistics. Selected work, about and contact.",
-  // Set NEXT_PUBLIC_SITE_URL once the site has its own domain.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // NEXT_PUBLIC_SITE_URL wins (set it once the site has its own domain);
+  // on Vercel the production address is used automatically.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   email: "juliobk@hotmail.com",
   location: "São Paulo",
   status: "Open to new opportunities",
