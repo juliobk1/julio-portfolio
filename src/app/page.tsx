@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ContactForm } from "@/components/ContactForm";
 import { ProjectCard, ProjectRow } from "@/components/ProjectCard";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -89,15 +90,19 @@ export default function Home() {
       </section>
 
       <section id="contact" className="container-page pt-24 pb-24 sm:pt-32 sm:pb-32">
-        <div className="rounded-2xl bg-surface px-6 py-14 sm:px-14 sm:py-20">
-          <h2 className="t-heading">{site.contact.title}</h2>
-          <p className="t-lead mt-4 max-w-[52ch]">{site.contact.body}</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="link-underline mt-10 inline-block text-[22px] font-semibold tracking-[-0.02em] break-all sm:text-[32px]"
-          >
-            {site.email}
-          </a>
+        <div className="grid gap-12 rounded-2xl bg-surface px-6 py-14 sm:px-14 sm:py-20 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 className="t-heading">{site.contact.title}</h2>
+            <p className="t-lead mt-4 max-w-[40ch]">{site.contact.body}</p>
+            <p className="t-label mt-10">Or email</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="link-underline mt-2 inline-block text-[18px] font-semibold tracking-[-0.02em] break-all sm:text-[20px]"
+            >
+              {site.email}
+            </a>
+          </div>
+          <ContactForm />
         </div>
       </section>
     </>

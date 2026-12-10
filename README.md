@@ -21,6 +21,17 @@ npm run lint && npm run typecheck
 `tier` controls where a project appears on the home page: `featured` (large card),
 `selected` (two-column cards) or `earlier` (list rows).
 
+## Contact form
+
+The form on the home page (`src/components/ContactForm.tsx`) calls a server action
+(`src/app/actions/contact.ts`) that validates the fields and sends the message by email
+through [Resend](https://resend.com), with *reply-to* set to the visitor's address.
+
+1. Create a free Resend account **with the same email that should receive the messages**
+   (until you verify a domain, Resend only delivers to the account's own address).
+2. Create an API key and add it as `RESEND_API_KEY` in Vercel → Settings → Environment Variables.
+3. Redeploy. See `.env.example` for the optional variables.
+
 ## Deploy
 
 Import the repository on Vercel (no settings needed). Once the site has its own domain,

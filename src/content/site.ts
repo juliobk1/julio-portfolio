@@ -24,7 +24,7 @@ export const site = {
   },
   contact: {
     title: "Let’s work together.",
-    body: "Open to product design roles and freelance projects. The fastest way to reach me is email.",
+    body: "Open to product design roles and freelance projects. Send me a message and I’ll reply by email.",
   },
   clients: [
     { name: "Fiserv", src: "/logos/fiserv.svg", width: 239, height: 120, displayHeight: 30 },
